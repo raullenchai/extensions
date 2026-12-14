@@ -1,0 +1,94 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "rapid-mlx",
+  "title": "Rapid-MLX",
+  "description": "Ask local MLX models served by Rapid-MLX on Apple Silicon, browse the models it serves, and use them as AI providers in Raycast.",
+  "icon": "extension-icon.png",
+  "author": "raullenchai",
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "keywords": [
+    "mlx",
+    "local",
+    "ai",
+    "llm",
+    "apple-silicon",
+    "openai-compatible"
+  ],
+  "ai": {
+    "modelProvider": "models"
+  },
+  "commands": [
+    {
+      "name": "ask",
+      "title": "Ask Rapid-MLX",
+      "description": "Ask a local model served by Rapid-MLX and stream the answer",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "prompt",
+          "placeholder": "Question",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "search-models",
+      "title": "Search Models",
+      "subtitle": "Rapid-MLX",
+      "description": "List the models served by Rapid-MLX with their context window and capabilities",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "serverUrl",
+      "title": "Server URL",
+      "description": "Rapid-MLX OpenAI-compatible base URL, including /v1",
+      "type": "textfield",
+      "required": true,
+      "default": "http://localhost:8000/v1",
+      "placeholder": "http://localhost:8000/v1"
+    },
+    {
+      "name": "apiKey",
+      "title": "API Key",
+      "description": "Only needed if the server was started with --api-key",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "model",
+      "title": "Model for Ask",
+      "description": "Model ID used by Ask Rapid-MLX. Leave empty to use the first model the server reports.",
+      "type": "textfield",
+      "required": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.16.2"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "eslint": "^9.25.1",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
